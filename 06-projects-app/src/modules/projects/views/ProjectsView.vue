@@ -12,11 +12,15 @@
       </thead>
       <tbody>
         <!-- row 2 -->
-        <tr class="hover:bg-base-300">
-          <th>2</th>
-          <td>Hart Hagerty</td>
-          <td>Desktop Support Technician</td>
-          <td>Purple</td>
+        <tr
+          v-for="(project, index) in projectsStore.projectsLis"
+          :key="project.id"
+          class="hover:bg-base-300"
+        >
+          <th>{{ index + 1 }}</th>
+          <td>{{ project.name }}</td>
+          <td>{{ project.tasks.length }}</td>
+          <td><progress class="progress progress-primary w-56" value="40" max="100"></progress></td>
         </tr>
       </tbody>
     </table>
@@ -24,7 +28,7 @@
     <input-modal
       :open="openModal"
       @close="openModal = false"
-      @value="onNewProyect"
+      @value="projectsStore.addProject"
       placeholder="Ingrese el nombre del proyecto"
       titulo="Proyecto"
       subtitulo="Crea un nuevo proyecto"
@@ -72,8 +76,4 @@ const openModal = ref(false);
 const openCustomModal = ref(false);
 
 const projectsStore = useProjecsStore();
-
-const onNewProyect = (projectName: string) => {
-  console.log({ projectName });
-};
 </script>
