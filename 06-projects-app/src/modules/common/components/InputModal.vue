@@ -29,7 +29,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 
 interface Props {
   open: boolean;
@@ -38,7 +38,7 @@ interface Props {
   subtitulo?: string;
 }
 
-defineProps<Props>();
+const props = defineProps<Props>();
 
 // definicion de las emits como es que las emite esto es igual que
 // interface Emits {
@@ -54,6 +54,14 @@ const emit = defineEmits<{
 
 const inputValue = ref('');
 const inputRef = ref<HTMLInputElement | null>(null);
+
+watch(props, ({ open }) => {
+  if (open) {
+    setInterval(() => {
+      inputRef.value?.focus();
+    }, 50);
+  }
+});
 
 const submitValue = () => {
   if (!inputValue.value.trim()) {
