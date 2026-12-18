@@ -56,6 +56,40 @@ export const useProjecsStore = defineStore('projects', () => {
     taskFind.completedAt = taskFind.completedAt ? undefined : new Date();
   };
 
+  const deleteProject = (projectId: string) => {
+    if (!projectId) return;
+    projects.value = projects.value.filter((proj) => proj.id !== projectId);
+  };
+
+  const deleteTaskProject = (projectId: string, taskId: string) => {
+    if (!projectId) return;
+    const projectFind = projects.value.find((proj) => proj.id === projectId);
+    if (!projectFind) return;
+
+    projectFind.tasks = projectFind.tasks.filter((task) => task.id !== taskId);
+  };
+
+  const editProject = (projectId: string, newName: string) => {
+    if (!newName.trim()) return;
+    if (!projectId) return;
+    const projectFind = projects.value.find((proj) => proj.id === projectId);
+    if (!projectFind) return;
+
+    projectFind.name = newName.trim();
+  };
+
+  const editTask = (projectId: string, taskId: string, newDescription: string) => {
+    if (!newDescription.trim()) return;
+    if (!projectId) return;
+    const projectFind = projects.value.find((proj) => proj.id === projectId);
+    if (!projectFind) return;
+
+    const taskFind = projectFind.tasks.find((task) => task.id === taskId);
+    if (!taskFind) return;
+
+    taskFind.description = newDescription.trim();
+  };
+
   return {
     // properties
     projects,
@@ -83,5 +117,9 @@ export const useProjecsStore = defineStore('projects', () => {
     addProject,
     addTaskProject,
     toggleTask,
+    deleteTaskProject,
+    editTask,
+    deleteProject,
+    editProject,
   };
 });
