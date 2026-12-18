@@ -17,10 +17,17 @@
           </thead>
           <tbody>
             <!-- row 2 -->
-            <tr class="hover:bg-base-300">
-              <th>2</th>
-              <td>Hart Hagerty</td>
-              <td>Desktop Support Technician</td>
+            <tr v-for="task in project?.tasks" :key="task.id" class="hover:bg-base-300">
+              <th>
+                <input
+                  type="checkbox"
+                  :checked="!!task.completedAt"
+                  class="checkbox checkbox-primary"
+                  @change="projectStore.toggleTask(project!.id, task.id)"
+                />
+              </th>
+              <td>{{ task.description }}</td>
+              <td>{{ task.completedAt }}</td>
             </tr>
             <tr class="hover:bg-base-300">
               <th>+</th>
@@ -29,6 +36,8 @@
                   type="text"
                   class="input input-primary w-full opacity-60 transition-all hover:opacity-100 focus:opacity-100"
                   placeholder="Nueva tarea"
+                  v-model="nameTask"
+                  @keyup.enter="newTask"
                 />
               </td>
               <td></td>
@@ -56,6 +65,8 @@ const projectStore = useProjecsStore();
 const project = ref<Project | null>();
 const router = useRouter();
 
+const nameTask = ref('');
+
 // let project = projectStore.projectsLis.find((project) => project.id === props.id);
 
 watch(
@@ -70,4 +81,10 @@ watch(
     immediate: true,
   },
 );
+
+const newTask = () => {
+  if (!nameTask.value.trim()) return;
+  projectStore.addTaskProject(props.id, nameTask.value.trim());
+  nameTask.value = '';
+};
 </script>
